@@ -1,22 +1,24 @@
-<<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="ro">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>OBX RP • Emergency Hamburg</title>
+  <title>OBX RP — Emergency Hamburg</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Rajdhani:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg-dark: #070b14;
-      --bg-panel: rgba(13, 20, 36, 0.82);
-      --blue-emh: #1d63ff;
-      --red-emh: #ef233c;
-      --amber-emh: #facc15;
-      --text-main: #f8fafc;
-      --text-muted: #cbd5e1;
-      --border-emh: rgba(255, 255, 255, 0.12);
+      --bg: #0b0e14;
+      --surface: #121722;
+      --surface-hover: #171e2c;
+      --border: #222b3c;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --polizei: #2563eb;
+      --feuerwehr: #dc2626;
+      --rettung: #e11d48;
+      --adac: #eab308;
     }
 
     * {
@@ -26,429 +28,538 @@
     }
 
     body {
-      min-height: 100vh;
-      font-family: 'Inter', Arial, sans-serif;
-      color: var(--text-main);
-      background:
-        radial-gradient(circle at 15% 10%, rgba(29, 99, 255, 0.28), transparent 42%),
-        radial-gradient(circle at 85% 18%, rgba(239, 35, 60, 0.24), transparent 42%),
-        radial-gradient(circle at 50% 60%, rgba(29, 99, 255, 0.14), transparent 55%),
-        linear-gradient(180deg, #060913 0%, #0b1326 48%, #070c18 100%);
-      line-height: 1.6;
+      background-color: var(--bg);
+      background-image:
+        linear-gradient(rgba(255, 255, 255, 0.02) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+      background-size: 36px 36px;
+      color: var(--text);
+      font-family: 'Inter', sans-serif;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
     }
 
-    /* Siren top bar */
-    .siren-bar {
-      height: 5px;
-      width: 100%;
-      background: linear-gradient(90deg, var(--blue-emh) 0%, #38bdf8 25%, var(--red-emh) 75%, var(--amber-emh) 100%);
-      box-shadow: 0 0 18px rgba(29, 99, 255, 0.7);
+    /* Top emergency lightbar strip */
+    .lightbar {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      height: 4px;
     }
+    .lightbar span:first-child { background: var(--polizei); }
+    .lightbar span:last-child { background: var(--feuerwehr); }
 
-    .page {
-      max-width: 940px;
+    .container {
+      max-width: 1020px;
       margin: 0 auto;
-      padding: 26px 22px 40px;
+      padding: 0 24px;
     }
 
-    /* Top row: Contact + EMH Dispatch Tag */
-    .top-bar {
+    /* Top Navigation / Dispatch Bar */
+    .topbar {
       display: flex;
       justify-content: space-between;
-      align-items: flex-start;
+      align-items: center;
+      padding: 20px 0;
+      border-bottom: 1px solid var(--border);
       gap: 16px;
-      margin-bottom: 18px;
       flex-wrap: wrap;
     }
 
-    .contact-box {
-      background: var(--bg-panel);
-      border-left: 3px solid var(--blue-emh);
-      border-top: 1px solid var(--border-emh);
-      border-right: 1px solid var(--border-emh);
-      border-bottom: 1px solid var(--border-emh);
-      border-radius: 8px;
-      padding: 10px 14px;
-      font-size: 0.78rem;
-      line-height: 1.55;
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
     }
 
-    .contact-box strong {
-      display: block;
-      font-family: 'Rajdhani', sans-serif;
-      font-size: 0.9rem;
+    .brand-tag {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.78rem;
+      font-weight: 700;
+      background: var(--polizei);
+      color: #fff;
+      padding: 4px 8px;
+      border-radius: 4px;
+      letter-spacing: 0.5px;
+    }
+
+    .brand-name {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 1.35rem;
       font-weight: 800;
       letter-spacing: 1px;
       text-transform: uppercase;
-      color: #60a5fa;
-      margin-bottom: 3px;
     }
 
-    .dispatch-badge {
+    .status-pill {
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      background: var(--bg-panel);
-      border: 1px solid var(--border-emh);
-      border-radius: 999px;
-      padding: 7px 14px;
-      font-family: 'Rajdhani', sans-serif;
-      font-weight: 700;
-      font-size: 0.88rem;
-      letter-spacing: 0.8px;
-      text-transform: uppercase;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.75rem;
+      color: var(--muted);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 6px 12px;
+      border-radius: 6px;
     }
 
-    .pulse-dot {
-      width: 9px;
-      height: 9px;
+    .status-dot {
+      width: 7px;
+      height: 7px;
       border-radius: 50%;
       background: #22c55e;
-      box-shadow: 0 0 10px #22c55e;
     }
 
-    /* Header */
-    .header {
-      text-align: center;
-      margin: 14px 0 46px;
-    }
-
-    .header h1 {
-      font-family: 'Rajdhani', sans-serif;
-      font-size: clamp(2.1rem, 4.8vw, 3.2rem);
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 1px;
-      line-height: 1.1;
-      margin-bottom: 8px;
-      text-shadow: 0 4px 18px rgba(29, 99, 255, 0.35);
-    }
-
-    .header .subtitle {
-      font-family: 'Rajdhani', sans-serif;
-      font-size: clamp(1.2rem, 2.5vw, 1.65rem);
-      font-weight: 700;
-      color: var(--amber-emh);
-      letter-spacing: 0.6px;
-      text-transform: uppercase;
-    }
-
-    /* Sections */
-    .section {
-      margin-bottom: 50px;
-    }
-
-    .section-title {
-      font-family: 'Rajdhani', sans-serif;
-      text-align: center;
-      font-size: clamp(1.55rem, 3.2vw, 2.15rem);
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.8px;
-      margin-bottom: 20px;
-    }
-
-    .center-text {
-      max-width: 760px;
-      margin: 0 auto;
-      text-align: center;
-      font-size: clamp(0.95rem, 1.7vw, 1.08rem);
-      color: var(--text-muted);
-      background: var(--bg-panel);
-      border: 1px solid var(--border-emh);
-      border-radius: 12px;
-      padding: 22px 24px;
-    }
-
-    /* 2-column grid for Departamente */
-    .dept-grid {
+    /* Hero */
+    .hero {
+      padding: 64px 0 56px;
+      border-bottom: 1px solid var(--border);
       display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 20px;
+      grid-template-columns: 1.5fr 1fr;
+      gap: 40px;
+      align-items: end;
     }
 
-    .dept-item {
-      background: var(--bg-panel);
-      border: 1px solid var(--border-emh);
-      border-radius: 12px;
-      padding: 20px;
-      transition: transform 0.2s ease, border-color 0.2s ease;
+    .kicker {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      color: #60a5fa;
+      margin-bottom: 12px;
     }
 
-    .dept-item:hover {
-      transform: translateY(-3px);
-    }
-
-    .dept-polizei { border-top: 3px solid #2563eb; }
-    .dept-rettung { border-top: 3px solid #ef4444; }
-    .dept-feuer { border-top: 3px solid #f97316; }
-    .dept-adac { border-top: 3px solid #eab308; }
-
-    .dept-item h3 {
-      font-family: 'Rajdhani', sans-serif;
-      font-size: 1.2rem;
+    .hero h1 {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: clamp(2.6rem, 5.5vw, 4rem);
       font-weight: 800;
-      letter-spacing: 0.4px;
-      margin-bottom: 8px;
-      color: #ffffff;
+      line-height: 1.02;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 18px;
     }
 
-    .dept-item p {
-      font-size: 0.92rem;
-      color: var(--text-muted);
-      line-height: 1.58;
+    .hero p {
+      color: var(--muted);
+      font-size: 1rem;
+      max-width: 540px;
+      margin-bottom: 28px;
     }
 
-    /* Bulleted lists */
-    .list-block {
-      max-width: 820px;
-      margin: 0 auto;
-      list-style: none;
+    .actions {
       display: flex;
-      flex-direction: column;
-      gap: 14px;
+      gap: 12px;
+      flex-wrap: wrap;
     }
 
-    .list-block li {
-      background: var(--bg-panel);
-      border: 1px solid var(--border-emh);
-      border-left: 3px solid var(--blue-emh);
-      border-radius: 10px;
-      padding: 16px 20px;
-      font-size: clamp(0.92rem, 1.7vw, 1.02rem);
-      color: var(--text-muted);
-      line-height: 1.58;
-    }
-
-    .list-block li strong {
-      color: #ffffff;
-      font-weight: 700;
-    }
-
-    /* Bottom action bar */
-    .cta-bar {
-      margin-top: 48px;
-      margin-bottom: 26px;
-      display: flex;
+    .btn {
+      display: inline-flex;
       align-items: center;
-      justify-content: space-between;
-      gap: 16px;
+      justify-content: center;
+      gap: 10px;
+      padding: 12px 22px;
+      border-radius: 6px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      text-decoration: none;
+      transition: background 0.15s ease, border-color 0.15s ease, transform 0.15s ease;
     }
 
     .btn-discord {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
       background: #5865f2;
       color: #ffffff;
-      text-decoration: none;
-      font-family: 'Rajdhani', sans-serif;
-      font-weight: 800;
-      font-size: 1.02rem;
-      letter-spacing: 0.8px;
-      padding: 12px 24px;
-      border-radius: 999px;
-      box-shadow: 0 6px 20px rgba(88, 101, 242, 0.4);
-      transition: transform 0.15s ease, background 0.15s ease;
-      white-space: nowrap;
     }
 
     .btn-discord:hover {
       background: #4752c4;
-      transform: translateY(-2px);
+      transform: translateY(-1px);
     }
-
-    .connector-line {
-      flex: 1;
-      height: 2px;
-      background: linear-gradient(90deg, #5865f2, #ef233c, #facc15);
-      position: relative;
-      min-width: 30px;
-    }
-
-    .connector-line::before,
-    .connector-line::after {
-      content: "";
-      position: absolute;
-      top: 50%;
-      transform: translateY(-50%);
-      width: 9px;
-      height: 9px;
-      border-radius: 50%;
-      background: #ffffff;
-    }
-
-    .connector-line::before { left: 0; }
-    .connector-line::after { right: 0; }
 
     .btn-roblox {
-      display: inline-flex;
-      align-items: center;
-      gap: 9px;
-      background: #141c2f;
-      border: 1px solid rgba(250, 204, 21, 0.45);
-      color: #ffffff;
-      text-decoration: none;
-      font-family: 'Rajdhani', sans-serif;
-      font-weight: 800;
-      font-size: 1.02rem;
-      letter-spacing: 0.8px;
-      padding: 12px 22px;
-      border-radius: 10px;
-      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4);
-      transition: transform 0.15s ease, border-color 0.15s ease;
-      white-space: nowrap;
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
     }
 
     .btn-roblox:hover {
-      border-color: var(--amber-emh);
-      transform: translateY(-2px);
+      background: var(--surface-hover);
+      border-color: #475569;
+      transform: translateY(-1px);
     }
 
-    .roblox-r {
-      color: var(--amber-emh);
-      font-size: 1.35rem;
+    /* Contact / Staff Panel in Hero */
+    .staff-panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 20px;
+    }
+
+    .staff-panel-header {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--muted);
+      padding-bottom: 12px;
+      margin-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .staff-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.85rem;
+    }
+
+    .staff-list li {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .staff-role {
+      font-size: 0.7rem;
+      color: var(--muted);
+      background: rgba(255, 255, 255, 0.04);
+      padding: 2px 7px;
+      border-radius: 4px;
+    }
+
+    /* Generic Section */
+    .section {
+      padding: 52px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 28px;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .section-head h2 {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 2rem;
       font-weight: 800;
-      line-height: 1;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .section-head span {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.75rem;
+      color: var(--muted);
+      text-transform: uppercase;
+    }
+
+    /* Departments Grid */
+    .dept-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .dept-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 22px;
+      position: relative;
+    }
+
+    .dept-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+
+    .dept-card h3 {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 1.35rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+    }
+
+    .unit-code {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 4px;
+    }
+
+    .code-polizei { background: rgba(37, 99, 235, 0.16); color: #60a5fa; border: 1px solid rgba(37, 99, 235, 0.35); }
+    .code-rettung { background: rgba(225, 29, 72, 0.16); color: #fb7185; border: 1px solid rgba(225, 29, 72, 0.35); }
+    .code-feuer { background: rgba(220, 38, 38, 0.16); color: #f87171; border: 1px solid rgba(220, 38, 38, 0.35); }
+    .code-adac { background: rgba(234, 179, 8, 0.16); color: #facc15; border: 1px solid rgba(234, 179, 8, 0.35); }
+
+    .dept-card p {
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    /* 3-col Features & Steps */
+    .three-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .info-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 20px;
+    }
+
+    .step-num {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: #60a5fa;
+      margin-bottom: 8px;
+      display: block;
+    }
+
+    .info-box h3 {
+      font-size: 1rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+      color: var(--text);
+    }
+
+    .info-box p {
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    code {
+      font-family: 'JetBrains Mono', monospace;
+      background: rgba(255, 255, 255, 0.08);
+      padding: 2px 6px;
+      border-radius: 4px;
+      color: #facc15;
+      font-size: 0.84rem;
     }
 
     /* Footer */
     footer {
-      text-align: center;
-      font-size: 0.78rem;
-      color: #94a3b8;
-      line-height: 1.55;
-      padding-top: 12px;
-      border-top: 1px solid var(--border-emh);
+      padding: 32px 0 44px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+      color: var(--muted);
+      font-size: 0.8rem;
     }
 
-    @media (max-width: 700px) {
-      .dept-grid {
+    @media (max-width: 780px) {
+      .hero {
         grid-template-columns: 1fr;
+        padding: 44px 0;
       }
-
-      .cta-bar {
-        flex-direction: column;
-        gap: 16px;
-      }
-
-      .connector-line {
-        display: none;
+      .dept-grid,
+      .three-grid {
+        grid-template-columns: 1fr;
       }
     }
   </style>
 </head>
 <body>
-  <div class="siren-bar"></div>
+  <div class="lightbar"><span></span><span></span></div>
 
-  <div class="page">
-    <div class="top-bar">
-      <div class="contact-box">
-        <strong>📻 CONTACTEAZĂ-NE</strong>
-        <div>👤 @rolvyx</div>
-        <div>👤 @swaggdu</div>
-        <div>👤 @normallol11</div>
+  <div class="container">
+    <nav class="topbar">
+      <div class="brand">
+        <span class="brand-tag">OBX // RP</span>
+        <span class="brand-name">Emergency Hamburg</span>
+      </div>
+      <div class="status-pill">
+        <span class="status-dot"></span>
+        <span>DISPECERAT ACTIV • RO</span>
+      </div>
+    </nav>
+
+    <header class="hero">
+      <div>
+        <div class="kicker">Server Privat • Roleplay Românesc</div>
+        <h1>Bine ai venit la OBX RP</h1>
+        <p>
+          Comunitate românească dedicată jocului Emergency Hamburg. Sesiuni organizate,
+          dispecerat pe Discord și reguli clare pentru fiecare departament.
+        </p>
+        <div class="actions">
+          <a class="btn btn-discord" href="https://discord.gg/d9ynVuXft" target="_blank" rel="noopener noreferrer">
+            Intră pe Discord
+          </a>
+          <a class="btn btn-roblox" href="https://www.roblox.com/games/7711635737/Emergency-Hamburg" target="_blank" rel="noopener noreferrer">
+            Deschide Emergency Hamburg
+          </a>
+        </div>
       </div>
 
-      <div class="dispatch-badge">
-        <span class="pulse-dot"></span>
-        <span>🚨 DISPECERAT HAMBURG • OBX RP</span>
-      </div>
-    </div>
-
-    <header class="header">
-      <h1>🚓 Bine ai venit la site-ul OBX RP 🚒</h1>
-      <div class="subtitle">🧭 Ghid Oficial Emergency Hamburg</div>
+      <aside class="staff-panel">
+        <div class="staff-panel-header">
+          <span>Contactează-ne</span>
+          <span>Discord</span>
+        </div>
+        <ul class="staff-list">
+          <li>
+            <span>@rolvyx</span>
+            <span class="staff-role">STAFF</span>
+          </li>
+          <li>
+            <span>@swaggdu</span>
+            <span class="staff-role">STAFF</span>
+          </li>
+          <li>
+            <span>@normallol11</span>
+            <span class="staff-role">STAFF</span>
+          </li>
+        </ul>
+      </aside>
     </header>
 
     <section class="section">
-      <h2 class="section-title">• 🌟 Cine suntem</h2>
-      <p class="center-text">
-        <strong>OBX</strong> este o comunitate românească dedicată jocului <strong>Emergency Hamburg</strong>, creată pentru jucătorii care își doresc sesiuni de roleplay serioase, bine organizate și lipsite de haos. Cu ajutorul unui staff activ și al sistemului nostru automatizat pe Discord, oferim o experiență autentică în fiecare departament.
-      </p>
-    </section>
+      <div class="section-head">
+        <h2>Departamente</h2>
+        <span>Unități disponibile pe server</span>
+      </div>
 
-    <section class="section">
-      <h2 class="section-title">• 🚨 Departamente disponibile</h2>
       <div class="dept-grid">
-        <div class="dept-item dept-polizei">
-          <h3>• 🚓 Polizei (Poliția)</h3>
+        <div class="dept-card">
+          <div class="dept-top">
+            <h3>Polizei</h3>
+            <span class="unit-code code-polizei">NOTRUF 110</span>
+          </div>
           <p>
-            Reprezintă coloana vertebrală a ordinii publice în OBX. Ofițerii patrulează zilnic pe străzile și autostrăzile din Hamburg, efectuează controale în trafic, opresc șoferii care încalcă regulile, emit amenzi prin sistemul nostru și coordonează intervențiile la jafuri, incidente armate sau urmăriri de mare viteză. Fie că ești în patrulă de rutină sau într-o operațiune tactică, ai nevoie de disciplină, comunicare clară și decizii rapide.
+            Patrule pe străzile și autostrăzile din Hamburg, controale în trafic,
+            emiterea amenzilor în sistem și intervenții la jafuri sau urmăriri.
           </p>
         </div>
 
-        <div class="dept-item dept-rettung">
-          <h3>• 🚑 Rettungsdienst (Ambulanța)</h3>
+        <div class="dept-card">
+          <div class="dept-top">
+            <h3>Rettungsdienst</h3>
+            <span class="unit-code code-rettung">NOTRUF 112</span>
+          </div>
           <p>
-            Fiecare secundă contează când viața unui cetățean este în pericol. Paramedicii și medicii Rettungsdienst se deplasează la apelurile de urgență, acordă primul ajutor, stabilizează pacienții și îi resuscitează pe cei aflați în stare critică, respectând procedurile de roleplay medical. Prin intervențiile lor, sesiunile rămân dinamice, realiste și pline de suspans.
+            Intervenții medicale de urgență, stabilizarea victimelor și resuscitare
+            pe teren în timpul sesiunilor de roleplay.
           </p>
         </div>
 
-        <div class="dept-item dept-feuer">
-          <h3>• 🚒 Feuerwehr (Pompierii)</h3>
+        <div class="dept-card">
+          <div class="dept-top">
+            <h3>Feuerwehr</h3>
+            <span class="unit-code code-feuer">NOTRUF 112</span>
+          </div>
           <p>
-            Intervin de urgență ori de câte ori o situație scapă de sub control în oraș. Echipajele Feuerwehr sting incendii de amploare, descarceră victimele din accidente rutiere grave, gestionează pericolele tehnice și lucrează umăr la umăr cu poliția și ambulanța. Este departamentul ideal pentru jucătorii care apreciază munca în echipă, reacția rapidă și roleplay-ul intens la fața locului.
+            Stingerea incendiilor, descarcerare la accidente rutiere grave și
+            sprijin tehnic alături de poliție și ambulanță.
           </p>
         </div>
 
-        <div class="dept-item dept-adac">
-          <h3>• 🔧 ADAC &amp; Civili</h3>
+        <div class="dept-card">
+          <div class="dept-top">
+            <h3>ADAC &amp; Civili</h3>
+            <span class="unit-code code-adac">SERVICE / RP</span>
+          </div>
           <p>
-            Echipa ADAC este sprijinul tehnic indispensabil al orașului: tractează vehiculele avariate sau blocate, oferă asistență rutieră și menține circulația fluentă pe drumurile din Hamburg. În același timp, Civilii dau viață orașului prin afaceri, activități zilnice, interacțiuni neașteptate și povești proprii — oferind o experiență completă și variată pentru oricine vrea să joace fără limitele unei uniforme.
+            Tractări și asistență rutieră cu ADAC, sau activități libere în oraș
+            pentru jucătorii care aleg rolul de civil.
           </p>
         </div>
       </div>
     </section>
 
     <section class="section">
-      <h2 class="section-title">• ⚡ De ce suntem o alegere bună</h2>
-      <ul class="list-block">
-        <li>
-          <strong>🤖 Sistem Bot Personalizat pe Discord:</strong> Am creat și configurat comenzi dedicate pentru a face totul mai rapid, mai clar și mai organizat. De la verificarea codului de sesiune și gestionarea amenzilor RP până la anunțuri, sondaje și unelte de administrare, totul este la îndemână într-un singur loc.
-        </li>
-        <li>
-          <strong>🛡️ Staff Activ, Corect și Implicat:</strong> Ne dorim ca fiecare sesiune să fie plăcută pentru toată lumea, nu o sursă de frustrare. Echipa noastră de staff monitorizează desfășurarea jocului, intervine prompt când apar probleme și aplică regulamentul corect pentru a preveni Fail-RP-ul, RDM-ul, VDM-ul sau comportamentele toxice.
-        </li>
-        <li>
-          <strong>📅 Sesiuni Regulate și Comunitate Unită:</strong> În OBX punem accent pe constanță și atmosferă. Organizăm sesiuni de roleplay regulate, patrule coordonate și momente de distracție împreună, într-o comunitate românească unde noii veniți sunt primiți deschis și se pot integra ușor.
-        </li>
-      </ul>
+      <div class="section-head">
+        <h2>De ce OBX RP</h2>
+        <span>Organizare &amp; Sisteme</span>
+      </div>
+
+      <div class="three-grid">
+        <div class="info-box">
+          <span class="step-num">01 / BOT DISCORD</span>
+          <h3>Sistem Automatizat</h3>
+          <p>
+            Comenzi dedicate pentru codul serverului privat, evidența amenzilor RP,
+            anunțuri de sesiune și dispecerat.
+          </p>
+        </div>
+
+        <div class="info-box">
+          <span class="step-num">02 / MODERARE</span>
+          <h3>Staff Activ</h3>
+          <p>
+            Sesiuni supravegheate pentru a păstra un nivel bun de roleplay, fără
+            Fail-RP, RDM sau VDM.
+          </p>
+        </div>
+
+        <div class="info-box">
+          <span class="step-num">03 / COMUNITATE</span>
+          <h3>Sesiuni Regulate</h3>
+          <p>
+            Patrule coordonate și o comunitate românească activă în care te poți
+            integra rapid.
+          </p>
+        </div>
+      </div>
     </section>
 
     <section class="section">
-      <h2 class="section-title">• 🚀 Cum intri pe server</h2>
-      <ul class="list-block">
-        <li>
-          <strong>1️⃣ Alătură-te serverului nostru de Discord:</strong> Apasă pe butonul de invitație de pe site pentru a intra în comunitatea OBX. Aici vei găsi toate canalele importante, anunțurile de deschidere, discuțiile generale și canalele vocale folosite în timpul sesiunilor.
-        </li>
-        <li>
-          <strong>2️⃣ Parcurge regulamentul și alege-ți rolurile:</strong> Înainte să intri în acțiune, citește cu atenție regulile serverului și regulile specifice de roleplay, apoi selectează rolurile corespunzătoare departamentului sau stilului tău de joc. Așa vei ști exact ce ai voie să faci și vei fi la curent cu toate noutățile.
-        </li>
-        <li>
-          <strong>3️⃣ Așteaptă anunțul de sesiune și intră pe teren:</strong> Când echipa anunță deschiderea unei sesiuni pe Discord, folosește comanda <strong>!cod</strong> pe canalul dedicat pentru a obține codul actual al serverului privat, intră în Emergency Hamburg și bucură-te de roleplay alături de restul comunității.
-        </li>
-      </ul>
+      <div class="section-head">
+        <h2>Cum intri pe server</h2>
+        <span>3 pași simpli</span>
+      </div>
+
+      <div class="three-grid">
+        <div class="info-box">
+          <span class="step-num">PASUL 01</span>
+          <h3>Intră pe Discord</h3>
+          <p>
+            Accesează serverul nostru folosind butonul de sus pentru a vedea
+            canalele și anunțurile active.
+          </p>
+        </div>
+
+        <div class="info-box">
+          <span class="step-num">PASUL 02</span>
+          <h3>Citește Regulamentul</h3>
+          <p>
+            Parcurge regulile serverului și alege-ți rolurile potrivite înainte de
+            a intra în sesiune.
+          </p>
+        </div>
+
+        <div class="info-box">
+          <span class="step-num">PASUL 03</span>
+          <h3>Folosește !cod</h3>
+          <p>
+            Când începe o sesiune, scrie <code>!cod</code> pe Discord pentru a lua
+            codul serverului privat din Emergency Hamburg.
+          </p>
+        </div>
+      </div>
     </section>
 
-    <div class="cta-bar">
-      <a class="btn-discord" href="https://discord.gg/d9ynVuXft" target="_blank" rel="noopener noreferrer">
-        <span>💬</span>
-        <span>ALĂTURĂ-TE</span>
-      </a>
-
-      <div class="connector-line"></div>
-
-      <a class="btn-roblox" href="https://www.roblox.com/games/7711635737/Emergency-Hamburg" target="_blank" rel="noopener noreferrer">
-        <span class="roblox-r">R</span>
-        <span>INTRĂ PE JOC</span>
-      </a>
-    </div>
-
     <footer>
-      © 2026 OBX • Emergency Hamburg RP Community. Toate drepturile rezervate.
-      Comunitate independentă de roleplay dedicată jocului Emergency Hamburg pe
-      Roblox — neafiliată oficial cu dezvoltatorii jocului sau cu Discord Inc.
+      <span>© 2026 OBX RP • Emergency Hamburg</span>
+      <span>Neafiliat oficial cu Emergency Hamburg / Roblox sau Discord Inc.</span>
     </footer>
   </div>
 </body>
