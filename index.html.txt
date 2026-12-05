@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bine ai venit la site-ul OBX RP</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      font-family: Arial, Helvetica, sans-serif;
+      color: #ffffff;
+      background: linear-gradient(
+        180deg,
+        #1e56c8 0%,
+        #3b46d4 16%,
+        #9b26b6 32%,
+        #e6195e 45%,
+        #f7b500 58%,
+        #1b46d8 74%,
+        #0b258c 92%,
+        #081b66 100%
+      );
+      text-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
+    }
+
+    .page {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 28px 24px 36px;
+    }
+
+    /* Header */
+    .header {
+      text-align: center;
+      margin-bottom: 18px;
+    }
+
+    .header h1 {
+      font-size: clamp(1.8rem, 4vw, 2.7rem);
+      font-weight: 800;
+      line-height: 1.18;
+      margin-bottom: 14px;
+    }
+
+    .header .subtitle {
+      font-size: clamp(1.2rem, 2.5vw, 1.65rem);
+      font-weight: 700;
+      opacity: 0.95;
+    }
+
+    /* Contact box top-left */
+    .contact-box {
+      font-size: 0.72rem;
+      line-height: 1.45;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      margin-bottom: 36px;
+      opacity: 0.92;
+    }
+
+    .contact-box strong {
+      display: block;
+      margin-bottom: 2px;
+      font-size: 0.78rem;
+    }
+
+    /* Sections */
+    .section {
+      margin-bottom: 54px;
+    }
+
+    .section-title {
+      text-align: center;
+      font-size: clamp(1.45rem, 3vw, 2.05rem);
+      font-weight: 800;
+      margin-bottom: 22px;
+    }
+
+    .center-text {
+      max-width: 720px;
+      margin: 0 auto;
+      text-align: center;
+      font-size: clamp(0.95rem, 1.8vw, 1.12rem);
+      line-height: 1.6;
+      font-weight: 500;
+    }
+
+    /* 2-column grid for Departamente */
+    .dept-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 24px 36px;
+      margin-top: 10px;
+    }
+
+    .dept-item {
+      font-size: 0.92rem;
+      line-height: 1.5;
+    }
+
+    .dept-item h3 {
+      font-size: 1rem;
+      font-weight: 800;
+      margin-bottom: 4px;
+    }
+
+    .dept-item p {
+      opacity: 0.97;
+    }
+
+    /* Bulleted lists */
+    .list-block {
+      max-width: 780px;
+      margin: 0 auto;
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      font-size: clamp(0.92rem, 1.7vw, 1.05rem);
+      line-height: 1.55;
+    }
+
+    .list-block li::before {
+      content: "• ";
+      font-weight: bold;
+    }
+
+    .list-block strong {
+      font-weight: 800;
+    }
+
+    /* Bottom action bar */
+    .cta-bar {
+      margin-top: 48px;
+      margin-bottom: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .btn-discord {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: #14171f;
+      color: #ffffff;
+      text-decoration: none;
+      font-weight: 800;
+      font-size: 0.92rem;
+      padding: 12px 22px;
+      border-radius: 999px;
+      text-shadow: none;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+      transition: transform 0.15s ease, background 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .btn-discord:hover {
+      background: #232836;
+      transform: translateY(-2px);
+    }
+
+    .discord-icon {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: #5865f2;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.8rem;
+    }
+
+    .connector-line {
+      flex: 1;
+      height: 3px;
+      background: rgba(255, 255, 255, 0.85);
+      position: relative;
+      min-width: 30px;
+    }
+
+    .connector-line::before,
+    .connector-line::after {
+      content: "";
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: #ffffff;
+    }
+
+    .connector-line::before {
+      left: 0;
+    }
+
+    .connector-line::after {
+      right: 0;
+    }
+
+    .btn-roblox {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #14171f;
+      color: #ffffff;
+      text-decoration: none;
+      font-weight: 800;
+      font-size: 0.9rem;
+      padding: 12px 20px;
+      border-radius: 10px;
+      text-shadow: none;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+      transition: transform 0.15s ease, background 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .btn-roblox:hover {
+      background: #232836;
+      transform: translateY(-2px);
+    }
+
+    .roblox-r {
+      color: #facc15;
+      font-size: 1.35rem;
+      font-weight: 900;
+      line-height: 1;
+    }
+
+    /* Footer */
+    footer {
+      text-align: center;
+      font-size: 0.78rem;
+      line-height: 1.45;
+      opacity: 0.92;
+      padding-top: 10px;
+    }
+
+    @media (max-width: 680px) {
+      .dept-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .cta-bar {
+        flex-direction: column;
+        gap: 16px;
+      }
+
+      .connector-line {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header class="header">
+      <h1>Bine ai venit la site-ul<br />OBX RP</h1>
+      <div class="subtitle">De ghidare</div>
+    </header>
+
+    <div class="contact-box">
+      <strong>CONTACTEAZĂ-NE</strong>
+      <div>• contactobxrp@gmail.com</div>
+      <div>• @obxrp</div>
+      <div>• @obxrp.emergencyhamburg</div>
+    </div>
+
+    <section class="section">
+      <h2 class="section-title">• Cine suntem</h2>
+      <p class="center-text">
+        OBX este o comunitate românească dedicată jocului Emergency Hamburg, creată
+        pentru jucătorii care își doresc sesiuni de roleplay serioase, bine
+        organizate și lipsite de haos. Cu ajutorul unui staff activ și al
+        sistemului nostru automatizat pe Discord, oferim o experiență autentică în
+        fiecare departament.
+      </p>
+    </section>
+
+    <section class="section">
+      <h2 class="section-title">• Departamente disponibile</h2>
+      <div class="dept-grid">
+        <div class="dept-item">
+          <h3>• 🚓 Polizei (Poliția)</h3>
+          <p>
+            Reprezintă coloana vertebrală a ordinii publice în OBX. Ofițerii patrulează
+            zilnic pe străzile și autostrăzile din Hamburg, efectuează controale în
+            trafic, opresc șoferii care încalcă regulile, emit amenzi prin sistemul
+            nostru și coordonează intervențiile la jafuri, incidente armate sau
+            urmăriri de mare viteză. Fie că ești în patrulă de rutină sau într-o
+            operațiune tactică, ai nevoie de disciplină, comunicare clară și decizii
+            rapide.
+          </p>
+        </div>
+
+        <div class="dept-item">
+          <h3>• 🚑 Rettungsdienst (Ambulanța)</h3>
+          <p>
+            Fiecare secundă contează când viața unui cetățean este în pericol.
+            Paramedicii și medicii Rettungsdienst se deplasează la apelurile de
+            urgență, acordă primul ajutor, stabilizează pacienții și îi resuscitează
+            pe cei aflați în stare critică, respectând procedurile de roleplay
+            medical. Prin intervențiile lor, sesiunile rămân dinamice, realiste și
+            pline de suspans.
+          </p>
+        </div>
+
+        <div class="dept-item">
+          <h3>• 🚒 Feuerwehr (Pompierii)</h3>
+          <p>
+            Intervin de urgență ori de câte ori o situație scapă de sub control în
+            oraș. Echipajele Feuerwehr sting incendii de amploare, descarceră
+            victimele din accidente rutiere grave, gestionează pericolele tehnice și
+            lucrează umăr la umăr cu poliția și ambulanța. Este departamentul ideal
+            pentru jucătorii care apreciază munca în echipă, reacția rapidă și
+            roleplay-ul intens la fața locului.
+          </p>
+        </div>
+
+        <div class="dept-item">
+          <h3>• 🔧 ADAC &amp; Civili</h3>
+          <p>
+            Echipa ADAC este sprijinul tehnic indispensabil al orașului: tractează
+            vehiculele avariate sau blocate, oferă asistență rutieră și menține
+            circulația fluentă pe drumurile din Hamburg. În același timp, Civilii dau
+            viață orașului prin afaceri, activități zilnice, interacțiuni neașteptate
+            și povești proprii — oferind o experiență completă și variată pentru
+            oricine vrea să joace fără limitele unei uniforme.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2 class="section-title">• De ce suntem o alegere bună</h2>
+      <ul class="list-block">
+        <li>
+          <strong>🤖 Sistem Bot Personalizat pe Discord:</strong> Am creat și
+          configurat comenzi dedicate pentru a face totul mai rapid, mai clar și mai
+          organizat. De la verificarea codului de sesiune și gestionarea amenzilor
+          RP până la anunțuri, sondaje și unelte de administrare, totul este la
+          îndemână într-un singur loc.
+        </li>
+        <li>
+          <strong>🛡️ Staff Activ, Corect și Implicat:</strong> Ne dorim ca fiecare
+          sesiune să fie plăcută pentru toată lumea, nu o sursă de frustrare. Echipa
+          noastră de staff monitorizează desfășurarea jocului, intervine prompt când
+          apar probleme și aplică regulamentul corect pentru a preveni Fail-RP-ul,
+          RDM-ul, VDM-ul sau comportamentele toxice.
+        </li>
+        <li>
+          <strong>📅 Sesiuni Regulate și Comunitate Unită:</strong> În OBX punem
+          accent pe constanță și atmosferă. Organizăm sesiuni de roleplay regulate,
+          patrule coordonate și momente de distracție împreună, într-o comunitate
+          românească unde noii veniți sunt primiți deschis și se pot integra ușor.
+        </li>
+      </ul>
+    </section>
+
+    <section class="section">
+      <h2 class="section-title">• Cum intri pe server</h2>
+      <ul class="list-block">
+        <li>
+          <strong>Alătură-te serverului nostru de Discord:</strong> Apasă pe
+          butonul de invitație de pe site pentru a intra în comunitatea OBX. Aici
+          vei găsi toate canalele importante, anunțurile de deschidere, discuțiile
+          generale și canalele vocale folosite în timpul sesiunilor.
+        </li>
+        <li>
+          <strong>Parcurge regulamentul și alege-ți rolurile:</strong> Înainte să
+          intri în acțiune, citește cu atenție regulile serverului și regulile
+          specifice de roleplay, apoi selectează rolurile corespunzătoare
+          departamentului sau stilului tău de joc. Așa vei ști exact ce ai voie să
+          faci și vei fi la curent cu toate noutățile.
+        </li>
+        <li>
+          <strong>Așteaptă anunțul de sesiune și intră pe teren:</strong> Când
+          echipa anunță deschiderea unei sesiuni pe Discord, folosește comanda
+          <strong>!cod</strong> pe canalul dedicat pentru a obține codul actual al
+          serverului privat, intră în Emergency Hamburg și bucură-te de roleplay
+          alături de restul comunității.
+        </li>
+      </ul>
+    </section>
+
+    <div class="cta-bar">
+      <a class="btn-discord" href="https://discord.gg/d9ynVuXft" target="_blank" rel="noopener noreferrer">
+        <span class="discord-icon">🎮</span>
+        <span>ALĂTURĂ-TE</span>
+      </a>
+
+      <div class="connector-line"></div>
+
+      <a class="btn-roblox" href="https://www.roblox.com/games/7711635737/Emergency-Hamburg" target="_blank" rel="noopener noreferrer">
+        <span class="roblox-r">R</span>
+        <span>INTRĂ PE JOC</span>
+      </a>
+    </div>
+
+    <footer>
+      © 2026 OBX • Emergency Hamburg RP Community. Toate drepturile rezervate.
+      Comunitate independentă de roleplay dedicată jocului Emergency Hamburg pe
+      Roblox — neafiliată oficial cu dezvoltatorii jocului sau cu Discord Inc.
+    </footer>
+  </div>
+</body>
+</html>
